@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linux terminologija</title>
+<meta name="description" content="Linux terminologija — praktični vodič kroz naredbeni redak. Besplatna knjiga na hrvatskom, od prve naredbe do skripti koje rade same.">
+<style>
+/* Fontovi iz direktorija fontovi/ — isti kao u knjizi */
+@font-face { font-family: "Roboto"; src: url("fontovi/Roboto-Regular.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Roboto"; src: url("fontovi/Roboto-Italic.ttf") format("truetype"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Roboto"; src: url("fontovi/Roboto-Bold.ttf") format("truetype"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "JetBrains Mono"; src: url("fontovi/JetBrainsMono-Regular.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "JetBrains Mono"; src: url("fontovi/JetBrainsMono-Bold.ttf") format("truetype"); font-weight: 700; font-style: normal; font-display: swap; }
+
+:root {
+  --crna: #111111;
+  --bijela: #ffffff;
+  --siva: #e6e6e6;
+  --narancasta: #d45500;
+  --breskva: #ffb380;
+  --rub: 2px solid var(--crna);
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+  --tekst: "Roboto", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--siva);
+  color: var(--crna);
+  font-family: var(--tekst);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; }
+img { display: block; max-width: 100%; }
+
+.stranica {
+  max-width: 1200px;
+  margin: 24px auto;
+  border: var(--rub);
+  background: var(--bijela);
+}
+@media (max-width: 1248px) { .stranica { margin: 16px; } }
+
+/* Oznake: mali tekst velikim slovima */
+.oznaka {
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1.35;
+}
+
+/* ---------- Zaglavlje ---------- */
+.zaglavlje {
+  display: grid;
+  grid-template-columns: auto 1fr repeat(4, auto) auto;
+  border-bottom: var(--rub);
+}
+.zaglavlje > * {
+  border-right: var(--rub);
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+}
+.zaglavlje > *:last-child { border-right: 0; }
+.logo {
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: 24px;
+  letter-spacing: -0.03em;
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+.logo span { color: var(--narancasta); }
+.zaglavlje a.nav:hover { background: var(--crna); color: var(--bijela); }
+.zaglavlje .cta {
+  background: var(--narancasta);
+  color: var(--bijela);
+  gap: 18px;
+  justify-content: space-between;
+}
+.zaglavlje .cta:hover { background: var(--crna); }
+
+/* ---------- Uvodni blok ---------- */
+.uvod {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  border-bottom: var(--rub);
+}
+.uvod-tekst {
+  padding: 40px 32px 32px;
+  border-right: var(--rub);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 32px;
+}
+.naslov-golem {
+  font-family: var(--mono);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: clamp(44px, 8.4vw, 104px);
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+}
+.naslov-golem em {
+  font-style: normal;
+  color: var(--narancasta);
+}
+.podnaslov {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.kvadratic { width: 12px; height: 12px; background: var(--narancasta); flex: none; }
+.gumb {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  border: var(--rub);
+  padding: 12px 16px;
+  text-decoration: none;
+  background: var(--bijela);
+  transition: transform 0.1s, box-shadow 0.1s;
+}
+.gumb:hover { box-shadow: 4px 4px 0 var(--crna); transform: translate(-2px, -2px); }
+.gumbi { display: flex; flex-wrap: wrap; gap: 12px; }
+
+.uvod-slika {
+  display: grid;
+  grid-template-rows: auto 1fr;
+}
+.uvod-opis {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  border-bottom: var(--rub);
+}
+.uvod-opis p { padding: 20px 24px; }
+.uvod-opis .znak {
+  background: var(--narancasta);
+  color: var(--bijela);
+  border-left: var(--rub);
+  width: 96px;
+  display: grid;
+  place-items: center;
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: 34px;
+}
+.naslovnica {
+  background: var(--breskva);
+  display: grid;
+  place-items: center;
+  padding: 32px;
+}
+.naslovnica img {
+  width: min(100%, 340px);
+  height: auto;
+  border: var(--rub);
+  box-shadow: 10px 10px 0 var(--crna);
+}
+
+/* ---------- Traka ---------- */
+.traka {
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  border-bottom: var(--rub);
+}
+.traka > * { padding: 18px 22px; display: flex; align-items: center; }
+.traka .godina {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  border-left: var(--rub);
+  padding: 12px 14px;
+}
+.traka .poruka { border-right: var(--rub); font-size: 15px; }
+.traka .strelica { font-family: var(--mono); font-size: 26px; border-right: var(--rub); }
+.traka .brojke {
+  background: var(--crna);
+  color: var(--bijela);
+  gap: 14px;
+}
+
+/* ---------- Dijelovi knjige ---------- */
+.dijelovi {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  border-bottom: var(--rub);
+}
+.dijelovi-lijevo {
+  border-right: var(--rub);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+}
+.dijelovi-lijevo .velika-strelica { font-family: var(--mono); font-size: 30px; }
+.dio {
+  display: grid;
+  grid-template-columns: 150px 1fr 1.25fr;
+  border-bottom: var(--rub);
+}
+.dio:last-child { border-bottom: 0; }
+.dio > * { padding: 20px 22px; }
+.dio .broj {
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: 88px;
+  line-height: 0.85;
+  letter-spacing: -0.06em;
+  border-right: var(--rub);
+}
+.dio .ime { border-right: var(--rub); display: flex; flex-direction: column; gap: 10px; }
+.dio .ime .naslov-dijela {
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: 19px;
+  text-transform: uppercase;
+  line-height: 1.15;
+}
+.dio ol {
+  list-style: none;
+  font-size: 14px;
+  columns: 2;
+  column-gap: 20px;
+}
+.dio li { break-inside: avoid; padding: 2px 0; }
+.dio li b { font-family: var(--mono); font-size: 12px; margin-right: 6px; }
+.dio.istaknut { background: var(--narancasta); color: var(--bijela); }
+.dio.taman { background: var(--crna); color: var(--bijela); }
+.dio.taman .broj, .dio.taman .ime { border-color: var(--bijela); }
+
+/* ---------- Zašto ova knjiga ---------- */
+.zasto {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-bottom: var(--rub);
+}
+.zasto-lijevo {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  border-right: var(--rub);
+}
+.prompt-kutija {
+  margin: 24px;
+  aspect-ratio: 1;
+  background: var(--breskva);
+  border: var(--rub);
+  box-shadow: 8px 8px 0 var(--crna);
+  display: grid;
+  place-items: center;
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: 54px;
+  letter-spacing: -0.06em;
+}
+.prompt-kutija .kursor { animation: treptaj 1.1s steps(1) infinite; }
+@keyframes treptaj { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .prompt-kutija .kursor { animation: none; } }
+.zasto-tekst { padding: 24px 24px 24px 4px; display: flex; flex-direction: column; gap: 16px; }
+.naslov-srednji {
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: clamp(30px, 4vw, 46px);
+  line-height: 0.95;
+  text-transform: uppercase;
+  letter-spacing: -0.04em;
+}
+.popis-znacajki { list-style: none; }
+.popis-znacajki li {
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  gap: 12px;
+  padding: 16px 24px;
+  border-bottom: var(--rub);
+  align-items: baseline;
+}
+.popis-znacajki li:last-child { border-bottom: 0; }
+.popis-znacajki .rb { font-family: var(--mono); font-weight: 700; font-size: 13px; }
+.popis-znacajki h3 { font-family: var(--mono); font-size: 15px; text-transform: uppercase; margin-bottom: 4px; }
+.popis-znacajki p { font-size: 14px; }
+
+/* ---------- Terminal ---------- */
+.terminal-odjeljak {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  border-bottom: var(--rub);
+}
+.terminal-odjeljak .opis {
+  padding: 24px;
+  border-right: var(--rub);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.terminal {
+  background: var(--crna);
+  color: #f2f2f2;
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 1.45;
+  padding: 22px 24px;
+  overflow-x: auto;
+  white-space: pre;
+}
+.terminal .p { color: var(--breskva); }
+.terminal .t { color: var(--narancasta); }
+
+/* ---------- Licenca ---------- */
+.licenca { border-bottom: var(--rub); }
+.licenca-naslov {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  border-bottom: var(--rub);
+}
+.licenca-naslov > div { padding: 24px; }
+.licenca-naslov .cc {
+  border-left: var(--rub);
+  background: var(--crna);
+  color: var(--bijela);
+  display: flex;
+  align-items: center;
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: clamp(20px, 3vw, 32px);
+  letter-spacing: -0.03em;
+}
+.licenca-stupci {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.licenca-stupci > div { padding: 24px; display: flex; flex-direction: column; gap: 14px; }
+.licenca-stupci > div:first-child { border-right: var(--rub); }
+.licenca-stupci .zaglavlje-stupca {
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: 22px;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.oznaka-da, .oznaka-ne {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: var(--rub);
+  font-size: 20px;
+}
+.oznaka-da { background: var(--breskva); }
+.oznaka-ne { background: var(--narancasta); color: var(--bijela); }
+.licenca-stupci ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.licenca-stupci li { padding-left: 22px; position: relative; font-size: 15px; }
+.licenca-stupci li::before { content: "→"; position: absolute; left: 0; font-family: var(--mono); }
+.licenca-dno {
+  border-top: var(--rub);
+  padding: 18px 24px;
+  font-size: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  align-items: center;
+  background: var(--siva);
+}
+.licenca-dno a { font-family: var(--mono); font-size: 13px; }
+
+/* ---------- Preuzimanje ---------- */
+.preuzimanje {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  border-bottom: var(--rub);
+}
+.preuzimanje > * { padding: 24px; border-right: var(--rub); }
+.preuzimanje > *:last-child { border-right: 0; }
+.preuzmi {
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 28px;
+  min-height: 170px;
+}
+.preuzmi:hover { background: var(--crna); color: var(--bijela); }
+.preuzmi .format {
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: 56px;
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+}
+.preuzmi .red { display: flex; justify-content: space-between; align-items: end; }
+
+/* ---------- Donacija ---------- */
+.donacija {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  background: var(--breskva);
+}
+.donacija-tekst { padding: 32px; border-right: var(--rub); display: flex; flex-direction: column; gap: 14px; }
+.gumb-doniraj {
+  background: var(--narancasta);
+  color: var(--bijela);
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 28px 32px;
+  gap: 24px;
+  min-height: 200px;
+  transition: background 0.1s;
+}
+.gumb-doniraj:hover { background: var(--crna); }
+.gumb-doniraj .veliko {
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: clamp(40px, 6vw, 72px);
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+  text-transform: uppercase;
+}
+.gumb-doniraj .red { display: flex; justify-content: space-between; align-items: end; }
+.gumb-doniraj .strelica-velika { font-family: var(--mono); font-size: 44px; line-height: 1; }
+
+/* ---------- Podnožje ---------- */
+.podnozje {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  border-top: var(--rub);
+}
+.podnozje > * { padding: 14px 24px; }
+.podnozje > *:last-child { border-left: var(--rub); }
+
+/* Vidljivi fokus za tipkovnicu */
+a:focus-visible { outline: 3px solid var(--narancasta); outline-offset: -3px; }
+
+/* ---------- Uži zasloni ---------- */
+@media (max-width: 960px) {
+  .zaglavlje { grid-template-columns: 1fr auto; }
+  .zaglavlje .nav { display: none; }
+  .uvod, .zasto, .terminal-odjeljak, .donacija { grid-template-columns: 1fr; }
+  .uvod-tekst, .zasto-lijevo, .terminal-odjeljak .opis, .donacija-tekst { border-right: 0; border-bottom: var(--rub); }
+  .dijelovi { grid-template-columns: 1fr; }
+  .dijelovi-lijevo { border-right: 0; border-bottom: var(--rub); flex-direction: row; align-items: center; }
+  .dijelovi-lijevo .velika-strelica { display: none; }
+  .dio { grid-template-columns: 110px 1fr; }
+  .dio .broj { font-size: 64px; grid-row: span 2; }
+  .dio .ime { border-right: 0; border-bottom: var(--rub); }
+  .preuzimanje { grid-template-columns: 1fr; }
+  .preuzimanje > * { border-right: 0; border-bottom: var(--rub); }
+  .preuzimanje > *:last-child { border-bottom: 0; }
+}
+@media (max-width: 640px) {
+  .stranica { margin: 0; border-left: 0; border-right: 0; }
+  .uvod-tekst { padding: 28px 16px 24px; }
+  .uvod-opis p, .dio > *, .dijelovi-lijevo, .zasto-tekst, .terminal-odjeljak .opis,
+  .licenca-naslov > div, .licenca-stupci > div, .preuzimanje > *, .donacija-tekst,
+  .gumb-doniraj, .podnozje > *, .licenca-dno { padding-left: 16px; padding-right: 16px; }
+  .traka { grid-template-columns: 1fr; }
+  .traka .godina { display: none; }
+  .traka .poruka, .traka .strelica { border-right: 0; border-bottom: var(--rub); }
+  .traka .strelica { display: none; }
+  .dio { grid-template-columns: 1fr; }
+  .dio .broj { border-right: 0; border-bottom: var(--rub); grid-row: auto; font-size: 56px; }
+  .dio ol { columns: 1; }
+  .zasto-lijevo { grid-template-columns: 1fr; }
+  .prompt-kutija { width: 130px; margin: 20px 16px 0; font-size: 40px; }
+  .zasto-tekst { padding-top: 16px; }
+  .popis-znacajki li { padding-left: 16px; padding-right: 16px; grid-template-columns: 36px 1fr; }
+  .licenca-naslov, .licenca-stupci, .podnozje { grid-template-columns: 1fr; }
+  .licenca-naslov .cc { border-left: 0; border-top: var(--rub); }
+  .licenca-stupci > div:first-child { border-right: 0; border-bottom: var(--rub); }
+  .podnozje > *:last-child { border-left: 0; border-top: var(--rub); }
+  .terminal { font-size: 12px; padding: 18px 16px; }
+}
+</style>
+</head>
+<body>
+<div class="stranica">
+
+  <!-- Zaglavlje -->
+  <header class="zaglavlje">
+    <a class="logo" href="#vrh" aria-label="Linux terminologija, na vrh stranice">Linux<br><span>termino&shy;logija</span></a>
+    <div class="oznaka">Praktični vodič<br>kroz naredbeni redak</div>
+    <a class="nav oznaka" href="#sadrzaj">Sadržaj</a>
+    <a class="nav oznaka" href="#zasto">O knjizi</a>
+    <a class="nav oznaka" href="#licenca">Licenca</a>
+    <a class="nav oznaka" href="#preuzmi">Preuzmi</a>
+    <a class="cta oznaka" href="#preuzmi">Besplatno<br>preuzmite <span aria-hidden="true">↓</span></a>
+  </header>
+
+  <!-- Uvod -->
+  <section class="uvod" id="vrh">
+    <div class="uvod-tekst">
+      <h1 class="naslov-golem">Nauči<br><em>Linux</em></h1>
+      <div>
+        <p class="podnaslov oznaka"><span class="kvadratic"></span> Knjiga na hrvatskom · Od prve naredbe do skripti koje rade same</p>
+      </div>
+      <div class="gumbi">
+        <a class="gumb oznaka" href="#preuzmi">Preuzmi knjigu <span aria-hidden="true">↓</span></a>
+        <a class="gumb oznaka" href="#sadrzaj">Pogledaj sadržaj <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+    <div class="uvod-slika">
+      <div class="uvod-opis">
+        <p class="oznaka">Linux terminologija je praktični vodič kroz Linux naredbeni redak — napisan od nule, na hrvatskom, za ljude koji žele razumjeti, a ne samo prepisivati naredbe.</p>
+        <div class="znak" aria-hidden="true">$_</div>
+      </div>
+      <div class="naslovnica">
+        <img src="cover.png" alt="Naslovnica knjige Linux terminologija: crtež pingvina i naslov na narančastoj i sivoj podlozi" width="1697" height="2400">
+      </div>
+    </div>
+  </section>
+
+  <!-- Traka -->
+  <div class="traka">
+    <div class="godina oznaka">(2026)</div>
+    <p class="poruka oznaka">Nije prijevod. Nije prerada.<br>Primjeri s našim slovima, našim podacima i našom tipkovnicom.</p>
+    <div class="strelica" aria-hidden="true">→</div>
+    <div class="brojke oznaka">416 stranica<br>23 poglavlja · 5 dodataka</div>
+  </div>
+
+  <!-- Dijelovi knjige -->
+  <section class="dijelovi" id="sadrzaj">
+    <div class="dijelovi-lijevo">
+      <h2 class="oznaka">Sadržaj<br>knjige</h2>
+      <div class="velika-strelica" aria-hidden="true">↓</div>
+      <p class="oznaka">Četiri dijela, jedan put:<br>od <code>pwd</code> do noćne sigurnosne kopije</p>
+    </div>
+    <div>
+      <article class="dio">
+        <div class="broj">01</div>
+        <div class="ime">
+          <h3 class="naslov-dijela">Prvi koraci</h3>
+          <p class="oznaka">Pogl. 1–6</p>
+        </div>
+        <ol>
+          <li><b>1</b>Zašto uopće terminal?</li>
+          <li><b>2</b>Tipkovnica za terminal</li>
+          <li><b>3</b>Snalaženje u datotečnom sustavu</li>
+          <li><b>4</b>Datoteke i direktoriji</li>
+          <li><b>5</b>Uređivanje teksta: nano</li>
+          <li><b>6</b>Pomoć i dokumentacija</li>
+        </ol>
+      </article>
+      <article class="dio istaknut">
+        <div class="broj">02</div>
+        <div class="ime">
+          <h3 class="naslov-dijela">Svakodnevni rad</h3>
+          <p class="oznaka">Pogl. 7–14</p>
+        </div>
+        <ol>
+          <li><b>7</b>Čitanje i pretraživanje</li>
+          <li><b>8</b>Preusmjeravanje i cjevovodi</li>
+          <li><b>9</b>Korisnici, grupe i dozvole</li>
+          <li><b>10</b>Procesi i resursi</li>
+          <li><b>11</b>Instalacija softvera</li>
+          <li><b>12</b>Mreža iz terminala</li>
+          <li><b>13</b>Arhive i sigurnosne kopije</li>
+          <li><b>14</b>Hrvatski znakovi i kodiranja</li>
+        </ol>
+      </article>
+      <article class="dio">
+        <div class="broj">03</div>
+        <div class="ime">
+          <h3 class="naslov-dijela">Obrada podataka</h3>
+          <p class="oznaka">Pogl. 15–17</p>
+        </div>
+        <ol>
+          <li><b>15</b>Regularni izrazi</li>
+          <li><b>16</b>Alati za obradu teksta</li>
+          <li><b>17</b>Projekt: analiza tečajne liste</li>
+        </ol>
+      </article>
+      <article class="dio taman">
+        <div class="broj">04</div>
+        <div class="ime">
+          <h3 class="naslov-dijela">Skriptiranje i automatizacija</h3>
+          <p class="oznaka">Pogl. 18–23</p>
+        </div>
+        <ol>
+          <li><b>18</b>Prilagodba ljuske</li>
+          <li><b>19</b>Prva skripta</li>
+          <li><b>20</b>Varijable, uvjeti i petlje</li>
+          <li><b>21</b>Robusne skripte</li>
+          <li><b>22</b>Automatizacija</li>
+          <li><b>23</b>Projekt: automatska sigurnosna kopija</li>
+        </ol>
+      </article>
+    </div>
+  </section>
+
+  <!-- Zašto ova knjiga -->
+  <section class="zasto" id="zasto">
+    <div class="zasto-lijevo">
+      <div class="prompt-kutija" aria-hidden="true">$<span class="kursor">_</span></div>
+      <div class="zasto-tekst">
+        <h2 class="naslov-srednji">Napisano<br>za nas.</h2>
+        <p>Većina knjiga o Linuxu pisana je na engleskom i za engleski. Ova počinje od hrvatske tipkovnice na kojoj je <code>|</code> skriven pod AltGr+W, i ne preskače ono na čemu drugi zapnu: č, ć, đ, š i ž u datotekama, imenima i tablicama.</p>
+        <p>Svaki primjer u knjizi pokrenut je i provjeren. Ispis koji vidite na stranici je ispis koji ćete vidjeti u terminalu.</p>
+        <p class="oznaka">Dodaci: šalabahter za nano · Git u deset naredbi · rječnik pojmova · brza referenca</p>
+      </div>
+    </div>
+    <ol class="popis-znacajki">
+      <li><span class="rb">01</span><div><h3>Naša slova</h3><p>Windows-1250, CP852 u starim ZIP arhivama, decimalni zarez, hrvatska abeceda u sortiranju — i kako sve to popraviti.</p></div></li>
+      <li><span class="rb">02</span><div><h3>Stvarni podaci</h3><p>Analiza službene tečajne liste HNB-a: od preuzimanja JSON-a do statistike i grafikona u terminalu.</p></div></li>
+      <li><span class="rb">03</span><div><h3>Skripte koje rade same</h3><p>Robusne skripte, cron, systemd timeri i servisi pri pokretanju sustava.</p></div></li>
+      <li><span class="rb">04</span><div><h3>Sigurnosna kopija</h3><p>Završni projekt: noćna kopija s <code>rsync</code> snimkama, brisanjem starih i obavijesti na mobitel.</p></div></li>
+    </ol>
+  </section>
+
+  <!-- Terminal -->
+  <section class="terminal-odjeljak">
+    <div class="opis">
+      <h2 class="naslov-srednji">Iz knjige</h2>
+      <p>U 21. poglavlju naredbe iz projekta tečajne liste postaju vaša vlastita naredba — s opcijama, provjerom grešaka i spremanjem podataka.</p>
+      <p class="oznaka">Pogl. 21 · Robusne skripte</p>
+    </div>
+<pre class="terminal" aria-label="Primjer ispisa naredbe tecaj iz knjige"><span class="p">ana@laptop:~$</span> tecaj -g 2025
+<span class="t">=== Srednji tečaj USD, 2025. ===</span>
+
+Razdoblje: 2025-01-01 – 2025-12-31 (365 dana)
+Prosjek:   1,1296
+Najniži:   1,0198 (2025-01-14)
+Najviši:   1,1837 (2025-09-18)
+Promjena:  +13,17 %
+
+<span class="t">--- Mjesečni prosjek ---</span>
+2025-01  1,0352  █
+2025-03  1,0777  █████████████
+2025-05  1,1283  ████████████████████████████
+2025-07  1,1693  ████████████████████████████████████████
+2025-09  1,1722  █████████████████████████████████████████
+2025-11  1,1563  ████████████████████████████████████</pre>
+  </section>
+
+  <!-- Licenca -->
+  <section class="licenca" id="licenca">
+    <div class="licenca-naslov">
+      <div>
+        <h2 class="naslov-srednji">Kako smijete<br>koristiti knjigu</h2>
+        <p style="margin-top:14px">Knjiga je besplatna i objavljena pod licencom Creative Commons <em>Autorstvo-Nekomercijalno-Bez prerada 4.0 Međunarodna</em>.</p>
+      </div>
+      <div class="cc">CC BY-NC-ND 4.0</div>
+    </div>
+    <div class="licenca-stupci">
+      <div>
+        <h3 class="zaglavlje-stupca"><span class="oznaka-da" aria-hidden="true">✓</span> Smijete</h3>
+        <ul>
+          <li>Preuzeti knjigu, čitati je i ispisati za sebe.</li>
+          <li>Umnožavati je i dijeliti u bilo kojem mediju ili formatu — poslati prijatelju, staviti na školski disk, podijeliti na tečaju.</li>
+          <li>Koristiti naučeno i primjere za vlastiti rad, kao i znanje iz bilo koje knjige.</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="zaglavlje-stupca"><span class="oznaka-ne" aria-hidden="true">✕</span> Uz uvjete</h3>
+        <ul>
+          <li><b>Autorstvo</b> — navedite autora, Damira Šijakovića, i poveznicu na licencu.</li>
+          <li><b>Nekomercijalno</b> — ne smijete prodavati knjigu niti je koristiti u komercijalne svrhe, na primjer kao dio plaćenog tečaja.</li>
+          <li><b>Bez prerada</b> — ne smijete dijeliti izmijenjenu, skraćenu ili prevedenu verziju.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="licenca-dno">
+      <span>Za tiskano izdanje, prijevod ili korištenje izvan ovih uvjeta javite se autoru. Ovo je sažetak; pravno obvezujući je tekst licence:</span>
+      <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/legalcode.hr">Pravni tekst (hrvatski) ↗</a>
+      <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/legalcode">Legal code (English) ↗</a>
+      <a href="LICENCA.txt">LICENCA.txt</a>
+      <a href="LICENSE.txt">LICENSE.txt</a>
+    </div>
+  </section>
+
+  <!-- Preuzimanje -->
+  <section class="preuzimanje" id="preuzmi">
+    <div>
+      <h2 class="naslov-srednji">Preuzmi</h2>
+      <p style="margin-top:12px">Besplatno, bez registracije. PDF je za čitanje na računalu i ispis, EPUB za e-čitače i mobitel.</p>
+    </div>
+    <a class="preuzmi" href="knjiga.pdf" download="linux-terminologija.pdf">
+      <span class="format">PDF</span>
+      <span class="red oznaka"><span>A5 · 416 stranica · 1,7 MB</span><span aria-hidden="true">↓</span></span>
+    </a>
+    <a class="preuzmi" href="knjiga.epub" download="linux-terminologija.epub">
+      <span class="format">EPUB</span>
+      <span class="red oznaka"><span>E-čitači · 1,0 MB</span><span aria-hidden="true">↓</span></span>
+    </a>
+  </section>
+
+  <!-- Donacija -->
+  <section class="donacija" id="doniraj">
+    <div class="donacija-tekst">
+      <h2 class="naslov-srednji">Knjiga je<br>besplatna.</h2>
+      <p>I ostat će besplatna. Ako vam je pomogla — uštedjela vam sat posla, spasila podatke ili vas napokon riješila straha od crnog prozora — možete podržati njezin nastavak i nova izdanja.</p>
+      <p class="oznaka">Svaki iznos pomaže. Hvala!</p>
+    </div>
+    <!-- DONACIJA -->
+    <a class="gumb-doniraj" href="https://buymeacoffee.com/dsijak" target="_blank" rel="noopener">
+      <span class="oznaka" style="display:flex;align-items:center;gap:12px">
+        <img src="https://cdn.buymeacoffee.com/widget/assets/coffee%20cup.svg" alt="Buy Me a Coffee" style="height: 36px; width: 36px; margin: 0; padding: 0;">
+        Podržite autora
+      </span>
+      <span class="red">
+        <span class="veliko">Doniraj</span>
+        <span class="strelica-velika" aria-hidden="true">↗</span>
+      </span>
+    </a>
+  </section>
+
+  <!-- Podnožje -->
+  <footer class="podnozje">
+    <p class="oznaka">© 2026. Damir Šijaković · Linux terminologija</p>
+    <p class="oznaka">CC BY-NC-ND 4.0</p>
+  </footer>
+
+</div>
+</body>
+</html>
