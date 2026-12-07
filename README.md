@@ -6,7 +6,7 @@ Besplatna knjiga na hrvatskom jeziku o Linux terminalu — od prve naredbe do sk
 
 Većina knjiga o Linuxu pisana je na engleskom i za engleski. Ova počinje od hrvatske tipkovnice, na kojoj je `|` skriven pod AltGr+W, i ne preskače ono na čemu drugi zapnu: č, ć, đ, š i ž u datotekama, imenima i tablicama. Svaki primjer u knjizi pokrenut je i provjeren — ispis koji vidite na stranici je ispis koji ćete vidjeti u terminalu.
 
-**416 stranica · 23 poglavlja · 5 dodataka**
+**422 stranice · 23 poglavlja · 6 dodataka**
 
 ## Kome je namijenjena
 
@@ -52,10 +52,11 @@ Svima koji koriste Linux, ili ga tek počinju koristiti, a terminal im je još u
 **Dodaci**
 
 - A. nano — šalabahter prečaca
-- B. Git u terminalu — prvih deset naredbi
-- C. Rječnik pojmova (engleski ↔ hrvatski)
-- D. Brza referenca naredbi
-- E. Daljnje čitanje
+- B. Vim (vi) — priručnik za preživljavanje
+- C. Git u terminalu — prvih deset naredbi
+- D. Rječnik pojmova (engleski ↔ hrvatski)
+- E. Brza referenca naredbi
+- F. Daljnje čitanje
 
 ## Što ćete naučiti
 
