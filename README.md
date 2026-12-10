@@ -1,4 +1,4 @@
-# Linux terminologija
+# Linux Terminalogija
 
 **Praktični vodič kroz naredbeni redak**
 
